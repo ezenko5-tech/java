@@ -1,22 +1,24 @@
-//Зенько Егор Игоревич
-//2 курс, 9 группа
-//2 лабораторная
-
-// Импортируются классы, используемые в приложении
-// Импортируются классы, используемые в приложении
 import java.awt.BorderLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.Box;
 import javax.swing.ButtonGroup;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JRadioButton;
+import javax.swing.JTextField;
 
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
     private static final int WIDTH = 480;
     private static final int HEIGHT = 340;
+
+    private JTextField textFieldX;
+    private JTextField textFieldY;
+    private JTextField textFieldZ;
+    private JTextField textFieldRes;
 
     private ButtonGroup radioButtons = new ButtonGroup();
     private Box hboxFormulaType = Box.createHorizontalBox();
@@ -67,9 +69,88 @@ public class MainFrame extends JFrame {
                 radioButtons.getElements().nextElement().getModel(), true);
         hboxFormulaType.add(Box.createHorizontalGlue());
 
+        // 2. Поля ввода x, y, z
+        JLabel labelForX = new JLabel("x:");
+        textFieldX = new JTextField("0", 8);
+        textFieldX.setMaximumSize(textFieldX.getPreferredSize());
+
+        JLabel labelForY = new JLabel("y:");
+        textFieldY = new JTextField("0", 8);
+        textFieldY.setMaximumSize(textFieldY.getPreferredSize());
+
+        JLabel labelForZ = new JLabel("z:");
+        textFieldZ = new JTextField("0", 8);
+        textFieldZ.setMaximumSize(textFieldZ.getPreferredSize());
+
+        Box hboxVariables = Box.createHorizontalBox();
+        hboxVariables.add(Box.createHorizontalGlue());
+        hboxVariables.add(labelForX);
+        hboxVariables.add(Box.createHorizontalStrut(5));
+        hboxVariables.add(textFieldX);
+        hboxVariables.add(Box.createHorizontalStrut(20));
+        hboxVariables.add(labelForY);
+        hboxVariables.add(Box.createHorizontalStrut(5));
+        hboxVariables.add(textFieldY);
+        hboxVariables.add(Box.createHorizontalStrut(20));
+        hboxVariables.add(labelForZ);
+        hboxVariables.add(Box.createHorizontalStrut(5));
+        hboxVariables.add(textFieldZ);
+        hboxVariables.add(Box.createHorizontalGlue());
+
+        // 3. Поле вывода результата (res)
+        JLabel labelForResult = new JLabel("res:");
+        textFieldRes = new JTextField("0", 18);
+        textFieldRes.setEditable(false);
+        textFieldRes.setMaximumSize(textFieldRes.getPreferredSize());
+
+        Box hboxResult = Box.createHorizontalBox();
+        hboxResult.add(Box.createHorizontalGlue());
+        hboxResult.add(labelForResult);
+        hboxResult.add(Box.createHorizontalStrut(10));
+        hboxResult.add(textFieldRes);
+        hboxResult.add(Box.createHorizontalGlue());
+
+        // 4. Кнопки вычисления и сброса полей
+        JButton buttonCalc = new JButton("Вычислить");
+        buttonCalc.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                Double x = Double.parseDouble(textFieldX.getText());
+                Double y = Double.parseDouble(textFieldY.getText());
+                Double z = Double.parseDouble(textFieldZ.getText());
+                Double result = (functionID == 1)
+                        ? calculate1(x, y, z)
+                        : calculate2(x, y, z);
+                textFieldRes.setText(result.toString());
+            }
+        });
+
+        JButton buttonReset = new JButton("Очистить поля");
+        buttonReset.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                textFieldX.setText("0");
+                textFieldY.setText("0");
+                textFieldZ.setText("0");
+                textFieldRes.setText("0");
+            }
+        });
+
+        Box hboxCalcButtons = Box.createHorizontalBox();
+        hboxCalcButtons.add(Box.createHorizontalGlue());
+        hboxCalcButtons.add(buttonCalc);
+        hboxCalcButtons.add(Box.createHorizontalStrut(20));
+        hboxCalcButtons.add(buttonReset);
+        hboxCalcButtons.add(Box.createHorizontalGlue());
+
+        // Сборка вертикальной коробки
         Box contentBox = Box.createVerticalBox();
         contentBox.add(Box.createVerticalGlue());
         contentBox.add(hboxFormulaType);
+        contentBox.add(Box.createVerticalStrut(15));
+        contentBox.add(hboxVariables);
+        contentBox.add(Box.createVerticalStrut(15));
+        contentBox.add(hboxResult);
+        contentBox.add(Box.createVerticalStrut(15));
+        contentBox.add(hboxCalcButtons);
         contentBox.add(Box.createVerticalGlue());
 
         getContentPane().add(contentBox, BorderLayout.CENTER);
