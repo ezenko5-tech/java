@@ -19,11 +19,13 @@ public class MainFrame extends JFrame {
     private JTextField textFieldY;
     private JTextField textFieldZ;
     private JTextField textFieldRes;
+    private JTextField textFieldSum;
 
     private ButtonGroup radioButtons = new ButtonGroup();
     private Box hboxFormulaType = Box.createHorizontalBox();
 
     private int functionID = 1;
+    private Double sum = 0.0;
 
     // Формула №1 (Вариант А, №2)
     public Double calculate1(Double x, Double y, Double z) {
@@ -141,6 +143,44 @@ public class MainFrame extends JFrame {
         hboxCalcButtons.add(buttonReset);
         hboxCalcButtons.add(Box.createHorizontalGlue());
 
+        // 5. Кнопки памяти (MC и M+)
+        JButton buttonMC = new JButton("MC");
+        buttonMC.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                sum = 0.0;
+                textFieldSum.setText("0");
+            }
+        });
+
+        JButton buttonMPlus = new JButton("M+");
+        buttonMPlus.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                Double currentRes = Double.parseDouble(textFieldRes.getText());
+                sum += currentRes;
+                textFieldSum.setText(sum.toString());
+            }
+        });
+
+        Box hboxMemoryButtons = Box.createHorizontalBox();
+        hboxMemoryButtons.add(Box.createHorizontalGlue());
+        hboxMemoryButtons.add(buttonMC);
+        hboxMemoryButtons.add(Box.createHorizontalStrut(30));
+        hboxMemoryButtons.add(buttonMPlus);
+        hboxMemoryButtons.add(Box.createHorizontalGlue());
+
+        // 6. Поле вывода накопленной суммы (sum)
+        JLabel labelForSum = new JLabel("sum:");
+        textFieldSum = new JTextField("0", 18);
+        textFieldSum.setEditable(false);
+        textFieldSum.setMaximumSize(textFieldSum.getPreferredSize());
+
+        Box hboxSum = Box.createHorizontalBox();
+        hboxSum.add(Box.createHorizontalGlue());
+        hboxSum.add(labelForSum);
+        hboxSum.add(Box.createHorizontalStrut(10));
+        hboxSum.add(textFieldSum);
+        hboxSum.add(Box.createHorizontalGlue());
+
         // Сборка вертикальной коробки
         Box contentBox = Box.createVerticalBox();
         contentBox.add(Box.createVerticalGlue());
@@ -151,6 +191,10 @@ public class MainFrame extends JFrame {
         contentBox.add(hboxResult);
         contentBox.add(Box.createVerticalStrut(15));
         contentBox.add(hboxCalcButtons);
+        contentBox.add(Box.createVerticalStrut(15));
+        contentBox.add(hboxMemoryButtons);
+        contentBox.add(Box.createVerticalStrut(15));
+        contentBox.add(hboxSum);
         contentBox.add(Box.createVerticalGlue());
 
         getContentPane().add(contentBox, BorderLayout.CENTER);
