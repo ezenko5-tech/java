@@ -1,4 +1,5 @@
 import java.awt.BorderLayout;
+import javax.swing.JOptionPane;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -116,13 +117,26 @@ public class MainFrame extends JFrame {
         JButton buttonCalc = new JButton("Вычислить");
         buttonCalc.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent ev) {
-                Double x = Double.parseDouble(textFieldX.getText());
-                Double y = Double.parseDouble(textFieldY.getText());
-                Double z = Double.parseDouble(textFieldZ.getText());
-                Double result = (functionID == 1)
-                        ? calculate1(x, y, z)
-                        : calculate2(x, y, z);
-                textFieldRes.setText(result.toString());
+                try {
+                    Double x = Double.parseDouble(textFieldX.getText());
+                    Double y = Double.parseDouble(textFieldY.getText());
+                    Double z = Double.parseDouble(textFieldZ.getText());
+                    Double result = (functionID == 1)
+                            ? calculate1(x, y, z)
+                            : calculate2(x, y, z);
+
+                    if (result.isNaN() || result.isInfinite()) {
+                        JOptionPane.showMessageDialog(MainFrame.this,
+                                "Невозможно вычислить функцию при заданных значениях переменных",
+                                "Ошибка вычислений", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                    textFieldRes.setText(result.toString());
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(MainFrame.this,
+                            "Ошибка в формате записи числа с плавающей точкой",
+                            "Ошибочный формат числа", JOptionPane.WARNING_MESSAGE);
+                }
             }
         });
 
