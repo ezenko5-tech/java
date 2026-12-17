@@ -1,5 +1,7 @@
+//Зенько Егор Игоревич
+//2 курс, 9 группа
+//2 лабораторная
 import java.awt.BorderLayout;
-import javax.swing.JOptionPane;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -8,6 +10,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 
@@ -47,6 +50,7 @@ public class MainFrame extends JFrame {
 
     private void addRadioButton(String buttonName, final int functionID) {
         JRadioButton button = new JRadioButton(buttonName);
+        button.setMaximumSize(button.getPreferredSize());
         button.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent ev) {
                 MainFrame.this.functionID = functionID;
@@ -66,7 +70,7 @@ public class MainFrame extends JFrame {
         // 1. Выбор формулы
         hboxFormulaType.add(Box.createHorizontalGlue());
         addRadioButton("<html>f<sub>1</sub>(x, y, z)</html>", 1);
-        hboxFormulaType.add(Box.createHorizontalStrut(20));
+        hboxFormulaType.add(Box.createHorizontalStrut(30));
         addRadioButton("<html>f<sub>2</sub>(x, y, z)</html>", 2);
         radioButtons.setSelected(
                 radioButtons.getElements().nextElement().getModel(), true);
